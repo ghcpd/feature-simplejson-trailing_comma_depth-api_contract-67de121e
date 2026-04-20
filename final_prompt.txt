@@ -1,0 +1,60 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: simplejson/simplejson
+- Local repo: /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_goldeneye_525alo3w/repo  (read & edit files here)
+- Docker container: bugbash-1074bb02  (test here, repo mounted at /repo)
+
+## Problem Statement
+## array_hook stopped working after upgrading to latest version
+
+Hi, I just updated simplejson to the latest version and noticed that the `array_hook` option for `loads()` seems to be completely ignored now.
+
+I use `array_hook=tuple` in my data pipeline to get immutable arrays back from JSON parsing. After updating the library, all my arrays are coming back as regular Python lists instead of tuples. My downstream code relies on these being tuples (they're used as dictionary keys, for hashability), and everything is blowing up with `TypeError: unhashable type: 'list'`.
+
+Here's roughly what I'm doing:
+
+```python
+import simplejson as json
+
+data = json.loads('[1, [2, 3], 4]', array_hook=tuple)
+# Expected: (1, (2, 3), 4)
+# Getting: [1, [2, 3], 4]
+```
+
+The hook function just silently does nothing — no errors, no warnings, it's as if I never passed it at all. Nested arrays are also still lists.
+
+I'm on Python 3.11, Linux. I tried with both `loads()` and `load()` and neither respects the hook anymore. Passing `object_hook` still works fine, it's just `array_hook` that seems broken.
+
+I wonder if maybe a recent refactor accidentally broke how the option gets passed through internally? Or maybe there's a new dependency version conflict? I'm using simplejson 4.0.0.
+
+This is kind of a blocker for us — our caching layer depends on tuples from JSON parsing. Would appreciate any pointers on a workaround in the meantime.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-1074bb02 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_goldeneye_525alo3w/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-1074bb02 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_goldeneye_525alo3w/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_goldeneye_525alo3w/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-1074bb02 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_goldeneye_525alo3w/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

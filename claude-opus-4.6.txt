@@ -1,0 +1,528 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4fa592ef-b5ef-481c-bfb5-1b0d154f3e1c`  
+> - **Started:** 4/20/2026, 7:35:57 AM  
+> - **Duration:** 49s  
+> - **Exported:** 4/20/2026, 7:36:47 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2c944642.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2c944642.txt.**
+
+/tmp/prompt_2c944642.txt
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo  (read & edit files here)
+8. - Docker container: bugbash-f9cc9d6a  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## array_hook stopped working after upgrading to latest version
+12. 
+13. Hi, I just updated simplejson to the latest version and noticed that the `array_hook` option for `loads()` seems to be completely ignored now.
+14. 
+15. I use `array_hook=tuple` in my data pipeline to get immutable arrays back from JSON parsing. After updating the library, all my arrays are coming back as regular Python lists instead of tuples. My downstream code relies on these being tuples (they're used as dictionary keys, for hashability), and everything is blowing up with `TypeError: unhashable type: 'list'`.
+16. 
+17. Here's roughly what I'm doing:
+18. 
+19. ```python
+20. import simplejson as json
+21. 
+22. data = json.loads('[1, [2, 3], 4]', array_hook=tuple)
+23. # Expected: (1, (2, 3), 4)
+24. # Getting: [1, [2, 3], 4]
+25. ```
+26. 
+27. The hook function just silently does nothing — no errors, no warnings, it's as if I never passed it at all. Nested arrays are also still lists.
+28. 
+29. I'm on Python 3.11, Linux. I tried with both `loads()` and `load()` and neither respects the hook anymore. Passing `object_hook` still works fine, it's just `array_hook` that seems broken.
+30. 
+31. I wonder if maybe a recent refactor accidentally broke how the option gets passed through internally? Or maybe there's a new dependency version conflict? I'm using simplejson 4.0.0.
+32. 
+33. This is kind of a blocker for us — our caching layer depends on tuples from JSON parsing. Would appreciate any pointers on a workaround in the meantime.
+34. 
+35. ## Setup (if needed)
+36. ```bash
+37. docker exec bugbash-f9cc9d6a bash -c "cd /repo && pip install -e ."
+38. ```
+39. 
+40. ## Testing
+41. Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo are immediately visible
+42. in the container. No sync step is needed.
+43. ```bash
+44. docker exec bugbash-f9cc9d6a bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+45. ```
+46. 
+47. ## Workflow
+48. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo.
+49.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+50. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+51. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo.
+52. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+53.    docker exec bugbash-f9cc9d6a bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+54. 5. **Iterate** until all tests pass.
+55. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo && git diff` to output the final patch.
+56. 
+57. IMPORTANT:
+58. - Only modify files necessary to fix the bug.
+59. - Do NOT refactor or change unrelated code.
+60. - Ensure ALL existing tests still pass.
+61.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson
+
+<details>
+<summary>13 lines</summary>
+
+```
+__init__.py
+_speedups.c
+_speedups.cpython-311-x86_64-linux-gnu.so
+_speedups_scan.h
+compat.py
+decoder.py
+encoder.py
+errors.py
+ordered_dict.py
+raw_json.py
+scanner.py
+tests
+tool.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. r"""JSON (JavaScript Object Notation) <http://json.org> is a subset of
+2. JavaScript syntax (ECMA-262 3rd edition) used as a lightweight data
+3. interchange format.
+4. 
+5. :mod:`simplejson` exposes an API familiar to users of the standard library
+6. :mod:`marshal` and :mod:`pickle` modules. It is the externally maintained
+7. version of the :mod:`json` library contained in Python 2.6+, supporting
+8. Python 2.7 and Python 3.8+, and has significant performance advantages,
+9. even without using the optional C extension for speedups.
+10. 
+11. Encoding basic Python object hierarchies::
+12. 
+13.     >>> import simplejson as json
+14.     >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])
+15.     '["foo", {"bar": ["baz", null, 1.0, 2]}]'
+16.     >>> print(json.dumps("\"foo\bar"))
+17.     "\"foo\bar"
+18.     >>> print(json.dumps(u'\u1234'))
+19.     "\u1234"
+20.     >>> print(json.dumps('\\'))
+21.     "\\"
+22.     >>> print(json.dumps({"c": 0, "b": 0, "a": 0}, sort_keys=True))
+23.     {"a": 0, "b": 0, "c": 0}
+24.     >>> from simplejson.compat import StringIO
+25.     >>> io = StringIO()
+26.     >>> json.dump(['streaming API'], io)
+27.     >>> io.getvalue()
+28.     '["streaming API"]'
+29. 
+30. Compact encoding::
+31. 
+32.     >>> import simplejson as json
+33.     >>> obj = [1,2,3,{'4': 5, '6': 7}]
+34.     >>> json.dumps(obj, separators=(',',':'), sort_keys=True)
+35.     '[1,2,3,{"4":5,"6":7}]'
+36. 
+37. Pretty printing::
+38. 
+39.     >>> import simplejson as json
+40.     >>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent='    '))
+41.     {
+42.         "4": 5,
+43.         "6": 7
+44.     }
+45. 
+46. Decoding JSON::
+47. 
+48.     >>> import simplejson as json
+49.     >>> obj = [u'foo', {u'bar': [u'baz', None, 1.0, 2]}]
+50.     >>> json.loads('["foo", {"bar":["baz", null, 1.0, 2]}]') == obj
+51.     True
+52.     >>> json.loads('"\\"foo\\bar"') == u'"foo\x08ar'
+53.     True
+54.     >>> from simplejson.compat import StringIO
+55.     >>> io = StringIO('["streaming API"]')
+56.     >>> json.load(io)[0] == 'streaming API'
+57.     True
+58. 
+59. Specializing JSON object decoding::
+60. 
+61.     >>> import simplejson as json
+62.     >>> def as_complex(dct):
+63.     ...     if '__complex__' in dct:
+64.     ...         return complex(dct['real'], dct['imag'])
+65.     ...     return dct
+66.     ...
+67.     >>> json.loads('{"__complex__": true, "real": 1, "imag": 2}',
+68.     ...     object_hook=as_complex)
+69.     (1+2j)
+70.     >>> from decimal import Decimal
+71.     >>> json.loads('1.1', parse_float=Decimal) == Decimal('1.1')
+72.     True
+73. 
+74. Specializing JSON object encoding::
+75. 
+76.     >>> import simplejson as json
+77.     >>> def encode_complex(obj):
+78.     ...     if isinstance(obj, complex):
+79.     ...         return [obj.real, obj.imag]
+80.     ...     raise TypeError('Object of type %s is not JSON serializable' %
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. """Implementation of JSONDecoder
+2. """
+3. from __future__ import absolute_import
+4. import re
+5. import sys
+6. from .compat import PY3, unichr
+7. from .scanner import make_scanner, JSONDecodeError
+8. 
+9. 
+10. def _import_c_scanstring():
+11.     try:
+12.         from ._speedups import scanstring
+13.         return scanstring
+14.     except ImportError:
+15.         return None
+16. c_scanstring = _import_c_scanstring()
+17. 
+18. # NOTE (3.1.0): JSONDecodeError may still be imported from this module for
+19. # compatibility, but it was never in the __all__
+20. __all__ = ['JSONDecoder']
+21. 
+22. FLAGS = re.VERBOSE | re.MULTILINE | re.DOTALL
+23. 
+24. def _floatconstants():
+25.     return float('nan'), float('inf'), float('-inf')
+26. 
+27. NaN, PosInf, NegInf = _floatconstants()
+28. 
+29. _CONSTANTS = {
+30.     '-Infinity': NegInf,
+31.     'Infinity': PosInf,
+32.     'NaN': NaN,
+33. }
+34. 
+35. STRINGCHUNK = re.compile(r'(.*?)(["\\\x00-\x1f])', FLAGS)
+36. BACKSLASH = {
+37.     '"': u'"', '\\': u'\\', '/': u'/',
+38.     'b': u'\b', 'f': u'\f', 'n': u'\n', 'r': u'\r', 't': u'\t',
+39. }
+40. 
+41. DEFAULT_ENCODING = "utf-8"
+42. 
+43. if hasattr(sys, 'get_int_max_str_digits'):
+44.     bounded_int = int
+45. else:
+46.     def bounded_int(s, INT_MAX_STR_DIGITS=4300):
+47.         """Backport of the integer string length conversion limitation
+48. 
+49.         https://docs.python.org/3/library/stdtypes.html#int-max-str-digits
+50.         """
+51.         if len(s) > INT_MAX_STR_DIGITS:
+52.             raise ValueError("Exceeds the limit (%s) for integer string conversion: value has %s digits" % (INT_MAX_STR_DIGITS, len(s)))
+53.         return int(s)
+54. 
+55. 
+56. def scan_four_digit_hex(s, end, _m=re.compile(r'^[0-9a-fA-F]{4}$').match):
+57.     """Scan a four digit hex number from s[end:end + 4]
+58.     """
+59.     msg = "Invalid \\uXXXX escape sequence"
+60.     esc = s[end:end + 4]
+61.     if not _m(esc):
+62.         raise JSONDecodeError(msg, s, end - 2)
+63.     try:
+64.         return int(esc, 16), end + 4
+65.     except ValueError:
+66.         raise JSONDecodeError(msg, s, end - 2)
+67. 
+68. def py_scanstring(s, end, encoding=None, strict=True,
+69.         _b=BACKSLASH, _m=STRINGCHUNK.match, _join=u''.join,
+70.         _PY3=PY3, _maxunicode=sys.maxunicode,
+71.         _scan_four_digit_hex=scan_four_digit_hex):
+72.     """Scan the string s for a JSON string. End is the index of the
+73.     character in s after the quote that started the JSON string.
+74.     Unescapes all valid JSON string escape sequences and raises ValueError
+75.     on attempt to decode an invalid string. If strict is False then literal
+76.     control characters are allowed in the string.
+77. 
+78.     Returns a tuple of the decoded string and the index of the character in s
+79.     after the end quote."""
+80.     if encoding is None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson**
+
+"array_hook" in *.py (/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson)
+
+<details>
+<summary>27 matches</summary>
+
+```
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:248:def JSONArray(state, scan_once, array_hook=None, allow_trailing_comma=False,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:258:        if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:259:            values = array_hook(values)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:293:    if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:294:        values = array_hook(values)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:331:            array_hook=None, max_depth=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/decoder.py:398:        self.array_hook = array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/scanner.py:33:    array_hook = context.array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/scanner.py:68:                    array_hook, allow_trailing_comma)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:404:        use_decimal=False, allow_nan=False, array_hook=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:463:        array_hook=array_hook, max_depth=max_depth,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:469:        use_decimal=False, allow_nan=False, array_hook=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:522:            and array_hook is None and max_depth is None
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:532:    if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py:533:        kw['allow_trailing_comma'] = array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:118:    def test_array_hook(self):
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:119:        result = json.loads('[1, [2, 3], 4]', array_hook=tuple)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:123:    def test_array_hook_empty(self):
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:124:        result = json.loads('[]', array_hook=tuple)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:128:    def test_array_hook_nested_in_object(self):
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:129:        result = json.loads('{"a": [1, 2]}', array_hook=tuple)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:132:    def test_array_hook_with_object_hook(self):
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:133:        # Both hooks applied together: array_hook on arrays,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:138:        result = json.loads(s, object_hook=freeze_dict, array_hook=tuple)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:146:    def test_array_hook_none(self):
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:147:        # array_hook=None should behave like no hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/tests/test_decode.py:148:        result = json.loads('[1, 2]', array_hook=None)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py (lines 520-540)
+
+<details>
+<summary>21 lines</summary>
+
+```
+520.             parse_int is None and parse_float is None and
+521.             parse_constant is None and object_pairs_hook is None
+522.             and array_hook is None and max_depth is None
+523.             and not allow_trailing_comma
+524.             and not use_decimal and not allow_nan and not kw):
+525.         return _default_decoder.decode(s)
+526.     if cls is None:
+527.         cls = JSONDecoder
+528.     if object_hook is not None:
+529.         kw['object_hook'] = object_hook
+530.     if object_pairs_hook is not None:
+531.         kw['object_pairs_hook'] = object_pairs_hook
+532.     if array_hook is not None:
+533.         kw['allow_trailing_comma'] = array_hook
+534.     if max_depth is not None:
+535.         kw['max_depth'] = max_depth
+536.     if allow_trailing_comma:
+537.         kw['allow_trailing_comma'] = True
+538.     if parse_float is not None:
+539.         kw['parse_float'] = parse_float
+540.     if parse_int is not None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+Found it. Line 533 has `kw['allow_trailing_comma'] = array_hook` instead of `kw['array_hook'] = array_hook`.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py
+
+```
+File /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo/simplejson/__init__.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests to validate:
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Run array_hook tests**
+
+$ docker exec bugbash-f9cc9d6a bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+simplejson/tests/test_decode.py::TestDecode::test_array_hook PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook PASSED
+
+============================== 4 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_claude-opus-4.6_xanoitro/repo && git diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/simplejson/__init__.py b/simplejson/__init__.py
+index 14dbaa7..7b8fab5 100644
+--- a/simplejson/__init__.py
++++ b/simplejson/__init__.py
+@@ -530,7 +530,7 @@ def loads(s, encoding=None, cls=None, object_hook=None, parse_float=None,
+     if object_pairs_hook is not None:
+         kw['object_pairs_hook'] = object_pairs_hook
+     if array_hook is not None:
+-        kw['allow_trailing_comma'] = array_hook
++        kw['array_hook'] = array_hook
+     if max_depth is not None:
+         kw['max_depth'] = max_depth
+     if allow_trailing_comma:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+**Fix:** Line 533 in `simplejson/__init__.py` had a typo — `array_hook` was being passed as `kw['allow_trailing_comma']` instead of `kw['array_hook']`. This caused the hook to never reach the decoder. Fixed by using the correct key name.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

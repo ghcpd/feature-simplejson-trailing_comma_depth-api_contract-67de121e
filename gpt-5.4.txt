@@ -1,0 +1,1372 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `944f43b4-8e99-4af4-ab77-11e470a6628e`  
+> - **Started:** 4/20/2026, 7:35:57 AM  
+> - **Duration:** 42s  
+> - **Exported:** 4/20/2026, 7:36:40 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_47fb1ba1.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task instructions and a quick repo snapshot first so I can implement the right fix without guessing.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_47fb1ba1.txt.**
+
+/tmp/prompt_47fb1ba1.txt
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo  (read & edit files here)
+8. - Docker container: bugbash-e7fdb18b  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## array_hook stopped working after upgrading to latest version
+12. 
+13. Hi, I just updated simplejson to the latest version and noticed that the `array_hook` option for `loads()` seems to be completely ignored now.
+14. 
+15. I use `array_hook=tuple` in my data pipeline to get immutable arrays back from JSON parsing. After updating the library, all my arrays are coming back as regular Python lists instead of tuples. My downstream code relies on these being tuples (they're used as dictionary keys, for hashability), and everything is blowing up with `TypeError: unhashable type: 'list'`.
+16. 
+17. Here's roughly what I'm doing:
+18. 
+19. ```python
+20. import simplejson as json
+21. 
+22. data = json.loads('[1, [2, 3], 4]', array_hook=tuple)
+23. # Expected: (1, (2, 3), 4)
+24. # Getting: [1, [2, 3], 4]
+25. ```
+26. 
+27. The hook function just silently does nothing — no errors, no warnings, it's as if I never passed it at all. Nested arrays are also still lists.
+28. 
+29. I'm on Python 3.11, Linux. I tried with both `loads()` and `load()` and neither respects the hook anymore. Passing `object_hook` still works fine, it's just `array_hook` that seems broken.
+30. 
+31. I wonder if maybe a recent refactor accidentally broke how the option gets passed through internally? Or maybe there's a new dependency version conflict? I'm using simplejson 4.0.0.
+32. 
+33. This is kind of a blocker for us — our caching layer depends on tuples from JSON parsing. Would appreciate any pointers on a workaround in the meantime.
+34. 
+35. ## Setup (if needed)
+36. ```bash
+37. docker exec bugbash-e7fdb18b bash -c "cd /repo && pip install -e ."
+38. ```
+39. 
+40. ## Testing
+41. Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo are immediately visible
+42. in the container. No sync step is needed.
+43. ```bash
+44. docker exec bugbash-e7fdb18b bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+45. ```
+46. 
+47. ## Workflow
+48. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo.
+49.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+50. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+51. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo.
+52. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+53.    docker exec bugbash-e7fdb18b bash -c "cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs"
+54. 5. **Iterate** until all tests pass.
+55. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo && git diff` to output the final patch.
+56. 
+57. IMPORTANT:
+58. - Only modify files necessary to fix the bug.
+59. - Do NOT refactor or change unrelated code.
+60. - Ensure ALL existing tests still pass.
+61.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Check repo status and list files**
+
+$ git --no-pager status --short && printf '\n---\n' && pwd && printf '\n---\n' && ls -1
+
+<details>
+<summary>18 lines</summary>
+
+```
+?? final_prompt.txt
+
+---
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo
+
+---
+AGENTS.md
+CHANGES.txt
+LICENSE.txt
+MANIFEST.in
+README.rst
+case_metadata.json
+conf.py
+final_prompt.txt
+index.rst
+pyproject.toml
+scripts
+setup.py
+simplejson
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### 💬 Copilot
+
+I found the issue brief; next I’m tracing where `array_hook` should flow through decode paths and checking the current failing behavior in the container.
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "array_hook",
+  "path": "/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson",
+  "output_mode": "content",
+  "glob": "!**/tests/**",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>22 lines</summary>
+
+```
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/scanner.py:33:    array_hook = context.array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/scanner.py:68:                    array_hook, allow_trailing_comma)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups.c:241:    PyObject *array_hook;
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups.c:260:    X(array_hook)                     \
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups.c:271:    {"array_hook", Py_T_OBJECT_EX, offsetof(PyScannerObject, array_hook), READONLY, "array_hook"},
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups.c:2402:    LOAD_ATTR(array_hook, "array_hook");
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:404:        use_decimal=False, allow_nan=False, array_hook=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:463:        array_hook=array_hook, max_depth=max_depth,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:469:        use_decimal=False, allow_nan=False, array_hook=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:522:            and array_hook is None and max_depth is None
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:532:    if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py:533:        kw['allow_trailing_comma'] = array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:248:def JSONArray(state, scan_once, array_hook=None, allow_trailing_comma=False,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:258:        if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:259:            values = array_hook(values)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:293:    if array_hook is not None:
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:294:        values = array_hook(values)
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:331:            array_hook=None, max_depth=None,
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py:398:        self.array_hook = array_hook
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups_scan.h:408:    /* apply array_hook if set */
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups_scan.h:409:    if (s->array_hook != Py_None) {
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/_speedups_scan.h:410:        val = PyObject_CallOneArg(s->array_hook, rval);
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Implementation of JSONDecoder
+2. """
+3. from __future__ import absolute_import
+4. import re
+5. import sys
+6. from .compat import PY3, unichr
+7. from .scanner import make_scanner, JSONDecodeError
+8. 
+9. 
+10. def _import_c_scanstring():
+11.     try:
+12.         from ._speedups import scanstring
+13.         return scanstring
+14.     except ImportError:
+15.         return None
+16. c_scanstring = _import_c_scanstring()
+17. 
+18. # NOTE (3.1.0): JSONDecodeError may still be imported from this module for
+19. # compatibility, but it was never in the __all__
+20. __all__ = ['JSONDecoder']
+21. 
+22. FLAGS = re.VERBOSE | re.MULTILINE | re.DOTALL
+23. 
+24. def _floatconstants():
+25.     return float('nan'), float('inf'), float('-inf')
+26. 
+27. NaN, PosInf, NegInf = _floatconstants()
+28. 
+29. _CONSTANTS = {
+30.     '-Infinity': NegInf,
+31.     'Infinity': PosInf,
+32.     'NaN': NaN,
+33. }
+34. 
+35. STRINGCHUNK = re.compile(r'(.*?)(["\\\x00-\x1f])', FLAGS)
+36. BACKSLASH = {
+37.     '"': u'"', '\\': u'\\', '/': u'/',
+38.     'b': u'\b', 'f': u'\f', 'n': u'\n', 'r': u'\r', 't': u'\t',
+39. }
+40. 
+41. DEFAULT_ENCODING = "utf-8"
+42. 
+43. if hasattr(sys, 'get_int_max_str_digits'):
+44.     bounded_int = int
+45. else:
+46.     def bounded_int(s, INT_MAX_STR_DIGITS=4300):
+47.         """Backport of the integer string length conversion limitation
+48. 
+49.         https://docs.python.org/3/library/stdtypes.html#int-max-str-digits
+50.         """
+51.         if len(s) > INT_MAX_STR_DIGITS:
+52.             raise ValueError("Exceeds the limit (%s) for integer string conversion: value has %s digits" % (INT_MAX_STR_DIGITS, len(s)))
+53.         return int(s)
+54. 
+55. 
+56. def scan_four_digit_hex(s, end, _m=re.compile(r'^[0-9a-fA-F]{4}$').match):
+57.     """Scan a four digit hex number from s[end:end + 4]
+58.     """
+59.     msg = "Invalid \\uXXXX escape sequence"
+60.     esc = s[end:end + 4]
+61.     if not _m(esc):
+62.         raise JSONDecodeError(msg, s, end - 2)
+63.     try:
+64.         return int(esc, 16), end + 4
+65.     except ValueError:
+66.         raise JSONDecodeError(msg, s, end - 2)
+67. 
+68. def py_scanstring(s, end, encoding=None, strict=True,
+69.         _b=BACKSLASH, _m=STRINGCHUNK.match, _join=u''.join,
+70.         _PY3=PY3, _maxunicode=sys.maxunicode,
+71.         _scan_four_digit_hex=scan_four_digit_hex):
+72.     """Scan the string s for a JSON string. End is the index of the
+73.     character in s after the quote that started the JSON string.
+74.     Unescapes all valid JSON string escape sequences and raises ValueError
+75.     on attempt to decode an invalid string. If strict is False then literal
+76.     control characters are allowed in the string.
+77. 
+78.     Returns a tuple of the decoded string and the index of the character in s
+79.     after the end quote."""
+80.     if encoding is None:
+81.         encoding = DEFAULT_ENCODING
+82.     chunks = []
+83.     _append = chunks.append
+84.     begin = end - 1
+85.     while 1:
+86.         chunk = _m(s, end)
+87.         if chunk is None:
+88.             raise JSONDecodeError(
+89.                 "Unterminated string starting at", s, begin)
+90.         prev_end = end
+91.         end = chunk.end()
+92.         content, terminator = chunk.groups()
+93.         # Content is contains zero or more unescaped string characters
+94.         if content:
+95.             if not _PY3 and not isinstance(content, unicode):
+96.                 content = unicode(content, encoding)
+97.             _append(content)
+98.         # Terminator is the end of string, a literal control character,
+99.         # or a backslash denoting that an escape sequence follows
+100.         if terminator == '"':
+101.             break
+102.         elif terminator != '\\':
+103.             if strict:
+104.                 msg = "Invalid control character %r at"
+105.                 raise JSONDecodeError(msg, s, prev_end)
+106.             else:
+107.                 _append(terminator)
+108.                 continue
+109.         try:
+110.             esc = s[end]
+111.         except IndexError:
+112.             raise JSONDecodeError(
+113.                 "Unterminated string starting at", s, begin)
+114.         # If not a unicode escape sequence, must be in the lookup table
+115.         if esc != 'u':
+116.             try:
+117.                 char = _b[esc]
+118.             except KeyError:
+119.                 msg = "Invalid \\X escape sequence %r"
+120.                 raise JSONDecodeError(msg, s, end)
+121.             end += 1
+122.         else:
+123.             # Unicode escape sequence
+124.             uni, end = _scan_four_digit_hex(s, end + 1)
+125.             # Check for surrogate pair on UCS-4 systems
+126.             # Note that this will join high/low surrogate pairs
+127.             # but will also pass unpaired surrogates through
+128.             if (_maxunicode > 65535 and
+129.                 uni & 0xfc00 == 0xd800 and
+130.                 s[end:end + 2] == '\\u'):
+131.                 uni2, end2 = _scan_four_digit_hex(s, end + 2)
+132.                 if uni2 & 0xfc00 == 0xdc00:
+133.                     uni = 0x10000 + (((uni - 0xd800) << 10) |
+134.                                         (uni2 - 0xdc00))
+135.                     end = end2
+136.             char = unichr(uni)
+137.         # Append the unescaped character
+138.         _append(char)
+139.     return _join(chunks), end
+140. 
+141. 
+142. # Use speedup if available
+143. scanstring = c_scanstring or py_scanstring
+144. 
+145. WHITESPACE = re.compile(r'[ \t\n\r]*', FLAGS)
+146. WHITESPACE_STR = ' \t\n\r'
+147. 
+148. def JSONObject(state, encoding, strict, scan_once, object_hook,
+149.         object_pairs_hook, memo=None, allow_trailing_comma=False,
+150.         _w=WHITESPACE.match, _ws=WHITESPACE_STR):
+151.     (s, end) = state
+152.     # Backwards compatibility
+153.     if memo is None:
+154.         memo = {}
+155.     memo_get = memo.setdefault
+156.     pairs = []
+157.     # Use a slice to prevent IndexError from being raised, the following
+158.     # check will raise a more specific ValueError if the string is empty
+159.     nextchar = s[end:end + 1]
+160.     # Normally we expect nextchar == '"'
+161.     if nextchar != '"':
+162.         if nextchar in _ws:
+163.             end = _w(s, end).end()
+164.             nextchar = s[end:end + 1]
+165.         # Trivial empty object
+166.         if nextchar == '}':
+167.             if object_pairs_hook is not None:
+168.                 result = object_pairs_hook(pairs)
+169.                 return result, end + 1
+170.             pairs = {}
+171.             if object_hook is not None:
+172.                 pairs = object_hook(pairs)
+173.             return pairs, end + 1
+174.         elif nextchar != '"':
+175.             raise JSONDecodeError(
+176.                 "Expecting property name enclosed in double quotes or '}'",
+177.                 s, end)
+178.     end += 1
+179.     while True:
+180.         key, end = scanstring(s, end, encoding, strict)
+181.         key = memo_get(key, key)
+182. 
+183.         # To skip some function call overhead we optimize the fast paths where
+184.         # the JSON key separator is ": " or just ":".
+185.         if s[end:end + 1] != ':':
+186.             end = _w(s, end).end()
+187.             if s[end:end + 1] != ':':
+188.                 raise JSONDecodeError("Expecting ':' delimiter", s, end)
+189. 
+190.         end += 1
+191. 
+192.         try:
+193.             if s[end] in _ws:
+194.                 end += 1
+195.                 if s[end] in _ws:
+196.                     end = _w(s, end + 1).end()
+197.         except IndexError:
+198.             pass
+199. 
+200.         value, end = scan_once(s, end)
+201.         pairs.append((key, value))
+202. 
+203.         try:
+204.             nextchar = s[end]
+205.             if nextchar in _ws:
+206.                 end = _w(s, end + 1).end()
+207.                 nextchar = s[end]
+208.         except IndexError:
+209.             nextchar = ''
+210.         end += 1
+211. 
+212.         if nextchar == '}':
+213.             break
+214.         elif nextchar != ',':
+215.             raise JSONDecodeError("Expecting ',' delimiter or '}'", s, end - 1)
+216. 
+217.         try:
+218.             nextchar = s[end]
+219.             if nextchar in _ws:
+220.                 end += 1
+221.                 nextchar = s[end]
+222.                 if nextchar in _ws:
+223.                     end = _w(s, end + 1).end()
+224.                     nextchar = s[end]
+225.         except IndexError:
+226.             nextchar = ''
+227. 
+228.         end += 1
+229.         if nextchar != '"':
+230.             if nextchar == '}':
+231.                 if allow_trailing_comma:
+232.                     break
+233.                 raise JSONDecodeError(
+234.                     "Illegal trailing comma before end of object",
+235.                     s, end - 1)
+236.             raise JSONDecodeError(
+237.                 "Expecting property name enclosed in double quotes",
+238.                 s, end - 1)
+239. 
+240.     if object_pairs_hook is not None:
+241.         result = object_pairs_hook(pairs)
+242.         return result, end
+243.     pairs = dict(pairs)
+244.     if object_hook is not None:
+245.         pairs = object_hook(pairs)
+246.     return pairs, end
+247. 
+248. def JSONArray(state, scan_once, array_hook=None, allow_trailing_comma=False,
+249.               _w=WHITESPACE.match, _ws=WHITESPACE_STR):
+250.     (s, end) = state
+251.     values = []
+252.     nextchar = s[end:end + 1]
+253.     if nextchar in _ws:
+254.         end = _w(s, end + 1).end()
+255.         nextchar = s[end:end + 1]
+256.     # Look-ahead for trivial empty array
+257.     if nextchar == ']':
+258.         if array_hook is not None:
+259.             values = array_hook(values)
+260.         return values, end + 1
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. r"""JSON (JavaScript Object Notation) <http://json.org> is a subset of
+2. JavaScript syntax (ECMA-262 3rd edition) used as a lightweight data
+3. interchange format.
+4. 
+5. :mod:`simplejson` exposes an API familiar to users of the standard library
+6. :mod:`marshal` and :mod:`pickle` modules. It is the externally maintained
+7. version of the :mod:`json` library contained in Python 2.6+, supporting
+8. Python 2.7 and Python 3.8+, and has significant performance advantages,
+9. even without using the optional C extension for speedups.
+10. 
+11. Encoding basic Python object hierarchies::
+12. 
+13.     >>> import simplejson as json
+14.     >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])
+15.     '["foo", {"bar": ["baz", null, 1.0, 2]}]'
+16.     >>> print(json.dumps("\"foo\bar"))
+17.     "\"foo\bar"
+18.     >>> print(json.dumps(u'\u1234'))
+19.     "\u1234"
+20.     >>> print(json.dumps('\\'))
+21.     "\\"
+22.     >>> print(json.dumps({"c": 0, "b": 0, "a": 0}, sort_keys=True))
+23.     {"a": 0, "b": 0, "c": 0}
+24.     >>> from simplejson.compat import StringIO
+25.     >>> io = StringIO()
+26.     >>> json.dump(['streaming API'], io)
+27.     >>> io.getvalue()
+28.     '["streaming API"]'
+29. 
+30. Compact encoding::
+31. 
+32.     >>> import simplejson as json
+33.     >>> obj = [1,2,3,{'4': 5, '6': 7}]
+34.     >>> json.dumps(obj, separators=(',',':'), sort_keys=True)
+35.     '[1,2,3,{"4":5,"6":7}]'
+36. 
+37. Pretty printing::
+38. 
+39.     >>> import simplejson as json
+40.     >>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent='    '))
+41.     {
+42.         "4": 5,
+43.         "6": 7
+44.     }
+45. 
+46. Decoding JSON::
+47. 
+48.     >>> import simplejson as json
+49.     >>> obj = [u'foo', {u'bar': [u'baz', None, 1.0, 2]}]
+50.     >>> json.loads('["foo", {"bar":["baz", null, 1.0, 2]}]') == obj
+51.     True
+52.     >>> json.loads('"\\"foo\\bar"') == u'"foo\x08ar'
+53.     True
+54.     >>> from simplejson.compat import StringIO
+55.     >>> io = StringIO('["streaming API"]')
+56.     >>> json.load(io)[0] == 'streaming API'
+57.     True
+58. 
+59. Specializing JSON object decoding::
+60. 
+61.     >>> import simplejson as json
+62.     >>> def as_complex(dct):
+63.     ...     if '__complex__' in dct:
+64.     ...         return complex(dct['real'], dct['imag'])
+65.     ...     return dct
+66.     ...
+67.     >>> json.loads('{"__complex__": true, "real": 1, "imag": 2}',
+68.     ...     object_hook=as_complex)
+69.     (1+2j)
+70.     >>> from decimal import Decimal
+71.     >>> json.loads('1.1', parse_float=Decimal) == Decimal('1.1')
+72.     True
+73. 
+74. Specializing JSON object encoding::
+75. 
+76.     >>> import simplejson as json
+77.     >>> def encode_complex(obj):
+78.     ...     if isinstance(obj, complex):
+79.     ...         return [obj.real, obj.imag]
+80.     ...     raise TypeError('Object of type %s is not JSON serializable' %
+81.     ...                     obj.__class__.__name__)
+82.     ...
+83.     >>> json.dumps(2 + 1j, default=encode_complex)
+84.     '[2.0, 1.0]'
+85.     >>> json.JSONEncoder(default=encode_complex).encode(2 + 1j)
+86.     '[2.0, 1.0]'
+87.     >>> ''.join(json.JSONEncoder(default=encode_complex).iterencode(2 + 1j))
+88.     '[2.0, 1.0]'
+89. 
+90. Using simplejson.tool from the shell to validate and pretty-print::
+91. 
+92.     $ echo '{"json":"obj"}' | python -m simplejson.tool
+93.     {
+94.         "json": "obj"
+95.     }
+96.     $ echo '{ 1.2:3.4}' | python -m simplejson.tool
+97.     Expecting property name: line 1 column 3 (char 2)
+98. 
+99. Parsing multiple documents serialized as JSON lines (newline-delimited JSON)::
+100. 
+101.     >>> import simplejson as json
+102.     >>> def loads_lines(docs):
+103.     ...     for doc in docs.splitlines():
+104.     ...         yield json.loads(doc)
+105.     ...
+106.     >>> sum(doc["count"] for doc in loads_lines('{"count":1}\n{"count":2}\n{"count":3}\n'))
+107.     6
+108. 
+109. Serializing multiple objects to JSON lines (newline-delimited JSON)::
+110. 
+111.     >>> import simplejson as json
+112.     >>> def dumps_lines(objs):
+113.     ...     for obj in objs:
+114.     ...         yield json.dumps(obj, separators=(',',':')) + '\n'
+115.     ...
+116.     >>> ''.join(dumps_lines([{'count': 1}, {'count': 2}, {'count': 3}]))
+117.     '{"count":1}\n{"count":2}\n{"count":3}\n'
+118. 
+119. """
+120. from __future__ import absolute_import
+121. __version__ = '4.0.0'
+122. __all__ = [
+123.     'dump', 'dumps', 'load', 'loads',
+124.     'JSONDecoder', 'JSONDecodeError', 'JSONEncoder',
+125.     'OrderedDict', 'simple_first', 'RawJSON'
+126. ]
+127. 
+128. __author__ = 'Bob Ippolito <bob@redivi.com>'
+129. 
+130. from decimal import Decimal
+131. 
+132. from .errors import JSONDecodeError
+133. from .raw_json import RawJSON
+134. from .decoder import JSONDecoder
+135. from .encoder import JSONEncoder, JSONEncoderForHTML
+136. 
+137. def _import_OrderedDict():
+138.     import collections
+139.     try:
+140.         return collections.OrderedDict
+141.     except AttributeError:
+142.         from . import ordered_dict
+143.         return ordered_dict.OrderedDict
+144. OrderedDict = _import_OrderedDict()
+145. 
+146. def _import_c_make_encoder():
+147.     try:
+148.         from ._speedups import make_encoder
+149.         return make_encoder
+150.     except ImportError:
+151.         return None
+152. 
+153. _default_encoder = JSONEncoder()
+154. 
+155. def dump(obj, fp, skipkeys=False, ensure_ascii=True, check_circular=True,
+156.          allow_nan=False, cls=None, indent=None, separators=None,
+157.          encoding='utf-8', default=None, use_decimal=True,
+158.          namedtuple_as_object=True, tuple_as_array=True,
+159.          bigint_as_string=False, sort_keys=False, item_sort_key=None,
+160.          for_json=False, ignore_nan=False, int_as_string_bitcount=None,
+161.          iterable_as_array=False, **kw):
+162.     """Serialize ``obj`` as a JSON formatted stream to ``fp`` (a
+163.     ``.write()``-supporting file-like object).
+164. 
+165.     If *skipkeys* is true then ``dict`` keys that are not basic types
+166.     (``str``, ``int``, ``long``, ``float``, ``bool``, ``None``)
+167.     will be skipped instead of raising a ``TypeError``.
+168. 
+169.     If *ensure_ascii* is false (default: ``True``), then the output may
+170.     contain non-ASCII characters, so long as they do not need to be escaped
+171.     by JSON. When it is true, all non-ASCII characters are escaped.
+172. 
+173.     If *allow_nan* is true (default: ``False``), then out of range ``float``
+174.     values (``nan``, ``inf``, ``-inf``) will be serialized to
+175.     their JavaScript equivalents (``NaN``, ``Infinity``, ``-Infinity``)
+176.     instead of raising a ValueError. See
+177.     *ignore_nan* for ECMA-262 compliant behavior.
+178. 
+179.     If *indent* is a string, then JSON array elements and object members
+180.     will be pretty-printed with a newline followed by that string repeated
+181.     for each level of nesting. ``None`` (the default) selects the most compact
+182.     representation without any newlines.
+183. 
+184.     If specified, *separators* should be an
+185.     ``(item_separator, key_separator)`` tuple.  The default is ``(', ', ': ')``
+186.     if *indent* is ``None`` and ``(',', ': ')`` otherwise.  To get the most
+187.     compact JSON representation, you should specify ``(',', ':')`` to eliminate
+188.     whitespace.
+189. 
+190.     *encoding* is the character encoding for str instances, default is UTF-8.
+191. 
+192.     *default(obj)* is a function that should return a serializable version
+193.     of obj or raise ``TypeError``. The default simply raises ``TypeError``.
+194. 
+195.     If *use_decimal* is true (default: ``True``) then decimal.Decimal
+196.     will be natively serialized to JSON with full precision.
+197. 
+198.     If *namedtuple_as_object* is true (default: ``True``),
+199.     :class:`tuple` subclasses with ``_asdict()`` methods will be encoded
+200.     as JSON objects.
+201. 
+202.     If *tuple_as_array* is true (default: ``True``),
+203.     :class:`tuple` (and subclasses) will be encoded as JSON arrays.
+204. 
+205.     If *iterable_as_array* is true (default: ``False``),
+206.     any object not in the above table that implements ``__iter__()``
+207.     will be encoded as a JSON array.
+208. 
+209.     If *bigint_as_string* is true (default: ``False``), ints 2**53 and higher
+210.     or lower than -2**53 will be encoded as strings. This is to avoid the
+211.     rounding that happens in Javascript otherwise. Note that this is still a
+212.     lossy operation that will not round-trip correctly and should be used
+213.     sparingly.
+214. 
+215.     If *int_as_string_bitcount* is a positive number (n), then int of size
+216.     greater than or equal to 2**n or lower than or equal to -2**n will be
+217.     encoded as strings.
+218. 
+219.     If specified, *item_sort_key* is a callable used to sort the items in
+220.     each dictionary. This is useful if you want to sort items other than
+221.     in alphabetical order by key. This option takes precedence over
+222.     *sort_keys*.
+223. 
+224.     If *sort_keys* is true (default: ``False``), the output of dictionaries
+225.     will be sorted by item.
+226. 
+227.     If *for_json* is true (default: ``False``), objects with a ``for_json()``
+228.     method will use the return value of that method for encoding as JSON
+229.     instead of the object.
+230. 
+231.     If *ignore_nan* is true (default: ``False``), then out of range
+232.     :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized as
+233.     ``null`` in compliance with the ECMA-262 specification. If true, this will
+234.     override *allow_nan*.
+235. 
+236.     To use a custom ``JSONEncoder`` subclass (e.g. one that overrides the
+237.     ``.default()`` method to serialize additional types), specify it with
+238.     the ``cls`` kwarg. NOTE: You should use *default* or *for_json* instead
+239.     of subclassing whenever possible.
+240. 
+241.     """
+242.     # cached encoder
+243.     if (not skipkeys and ensure_ascii and
+244.         check_circular and not allow_nan and
+245.         cls is None and indent is None and separators is None and
+246.         encoding == 'utf-8' and default is None and use_decimal
+247.         and namedtuple_as_object and tuple_as_array and not iterable_as_array
+248.         and not bigint_as_string and not sort_keys
+249.         and not item_sort_key and not for_json
+250.         and not ignore_nan and int_as_string_bitcount is None
+251.         and not kw
+252.     ):
+253.         iterable = _default_encoder.iterencode(obj)
+254.     else:
+255.         if cls is None:
+256.             cls = JSONEncoder
+257.         iterable = cls(skipkeys=skipkeys, ensure_ascii=ensure_ascii,
+258.             check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+259.             separators=separators, encoding=encoding,
+260.             default=default, use_decimal=use_decimal,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `bash`
+
+**Run targeted decode tests**
+
+$ docker exec bugbash-e7fdb18b bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs'
+
+<details>
+<summary>20 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+simplejson/tests/test_decode.py::TestDecode::test_array_hook FAILED
+
+=================================== FAILURES ===================================
+__________________________ TestDecode.test_array_hook __________________________
+
+self = <simplejson.tests.test_decode.TestDecode testMethod=test_array_hook>
+
+    def test_array_hook(self):
+        result = json.loads('[1, [2, 3], 4]', array_hook=tuple)
+>       self.assertEqual(result, (1, (2, 3), 4))
+E       AssertionError: [1, [2, 3], 4] != (1, (2, 3), 4)
+
+simplejson/tests/test_decode.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_decode.py::TestDecode::test_array_hook - Asserti...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.04s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### 💬 Copilot
+
+I found the regression: `loads()` is wiring `array_hook` into the wrong keyword entirely, so the decoder never sees it. I’m patching that call path and then rerunning the focused decode tests.
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py (lines 380-550)
+
+<details>
+<summary>171 lines</summary>
+
+```
+380.     if cls is None:
+381.         cls = JSONEncoder
+382.     return cls(
+383.         skipkeys=skipkeys, ensure_ascii=ensure_ascii,
+384.         check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+385.         separators=separators, encoding=encoding, default=default,
+386.         use_decimal=use_decimal,
+387.         namedtuple_as_object=namedtuple_as_object,
+388.         tuple_as_array=tuple_as_array,
+389.         iterable_as_array=iterable_as_array,
+390.         bigint_as_string=bigint_as_string,
+391.         sort_keys=sort_keys,
+392.         item_sort_key=item_sort_key,
+393.         for_json=for_json,
+394.         ignore_nan=ignore_nan,
+395.         int_as_string_bitcount=int_as_string_bitcount,
+396.         **kw).encode(obj)
+397. 
+398. 
+399. _default_decoder = JSONDecoder()
+400. 
+401. 
+402. def load(fp, encoding=None, cls=None, object_hook=None, parse_float=None,
+403.         parse_int=None, parse_constant=None, object_pairs_hook=None,
+404.         use_decimal=False, allow_nan=False, array_hook=None,
+405.         max_depth=None, allow_trailing_comma=False, **kw):
+406.     """Deserialize ``fp`` (a ``.read()``-supporting file-like object containing
+407.     a JSON document as `str` or `bytes`) to a Python object.
+408. 
+409.     *encoding* determines the encoding used to interpret any
+410.     `bytes` objects decoded by this instance (``'utf-8'`` by
+411.     default). It has no effect when decoding `str` objects.
+412. 
+413.     *object_hook*, if specified, will be called with the result of every
+414.     JSON object decoded and its return value will be used in place of the
+415.     given :class:`dict`.  This can be used to provide custom
+416.     deserializations (e.g. to support JSON-RPC class hinting).
+417. 
+418.     *object_pairs_hook* is an optional function that will be called with
+419.     the result of any object literal decode with an ordered list of pairs.
+420.     The return value of *object_pairs_hook* will be used instead of the
+421.     :class:`dict`.  This feature can be used to implement custom decoders
+422.     that rely on the order that the key and value pairs are decoded (for
+423.     example, :func:`collections.OrderedDict` will remember the order of
+424.     insertion). If *object_hook* is also defined, the *object_pairs_hook*
+425.     takes priority.
+426. 
+427.     *parse_float*, if specified, will be called with the string of every
+428.     JSON float to be decoded. By default, this is equivalent to
+429.     ``float(num_str)``. This can be used to use another datatype or parser
+430.     for JSON floats (e.g. :class:`decimal.Decimal`).
+431. 
+432.     *parse_int*, if specified, will be called with the string of every
+433.     JSON int to be decoded. By default, this is equivalent to
+434.     ``int(num_str)``.  This can be used to use another datatype or parser
+435.     for JSON integers (e.g. :class:`float`).
+436. 
+437.     *allow_nan*, if True (default false), will allow the parser to
+438.     accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``
+439.     and enable the use of the deprecated *parse_constant*.
+440. 
+441.     If *use_decimal* is true (default: ``False``) then it implies
+442.     parse_float=decimal.Decimal for parity with ``dump``.
+443. 
+444.     *max_depth*, if specified, limits the maximum nesting depth of
+445.     JSON objects and arrays that can be decoded. A ``JSONDecodeError``
+446.     will be raised if the input exceeds this depth.
+447. 
+448.     *parse_constant*, if specified, will be
+449.     called with one of the following strings: ``'-Infinity'``,
+450.     ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+451.     as it is rare to parse non-compliant JSON containing these values.
+452. 
+453.     To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+454.     kwarg. NOTE: You should use *object_hook* or *object_pairs_hook* instead
+455.     of subclassing whenever possible.
+456. 
+457.     """
+458.     return loads(fp.read(),
+459.         encoding=encoding, cls=cls, object_hook=object_hook,
+460.         parse_float=parse_float, parse_int=parse_int,
+461.         parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,
+462.         use_decimal=use_decimal, allow_nan=allow_nan,
+463.         array_hook=array_hook, max_depth=max_depth,
+464.         allow_trailing_comma=allow_trailing_comma, **kw)
+465. 
+466. 
+467. def loads(s, encoding=None, cls=None, object_hook=None, parse_float=None,
+468.         parse_int=None, parse_constant=None, object_pairs_hook=None,
+469.         use_decimal=False, allow_nan=False, array_hook=None,
+470.         max_depth=None, allow_trailing_comma=False, **kw):
+471.     """Deserialize ``s`` (a ``str`` or ``unicode`` instance containing a JSON
+472.     document) to a Python object.
+473. 
+474.     *encoding* determines the encoding used to interpret any
+475.     :class:`bytes` objects decoded by this instance (``'utf-8'`` by
+476.     default). It has no effect when decoding :class:`unicode` objects.
+477. 
+478.     *object_hook*, if specified, will be called with the result of every
+479.     JSON object decoded and its return value will be used in place of the
+480.     given :class:`dict`.  This can be used to provide custom
+481.     deserializations (e.g. to support JSON-RPC class hinting).
+482. 
+483.     *object_pairs_hook* is an optional function that will be called with
+484.     the result of any object literal decode with an ordered list of pairs.
+485.     The return value of *object_pairs_hook* will be used instead of the
+486.     :class:`dict`.  This feature can be used to implement custom decoders
+487.     that rely on the order that the key and value pairs are decoded (for
+488.     example, :func:`collections.OrderedDict` will remember the order of
+489.     insertion). If *object_hook* is also defined, the *object_pairs_hook*
+490.     takes priority.
+491. 
+492.     *parse_float*, if specified, will be called with the string of every
+493.     JSON float to be decoded.  By default, this is equivalent to
+494.     ``float(num_str)``. This can be used to use another datatype or parser
+495.     for JSON floats (e.g. :class:`decimal.Decimal`).
+496. 
+497.     *parse_int*, if specified, will be called with the string of every
+498.     JSON int to be decoded.  By default, this is equivalent to
+499.     ``int(num_str)``.  This can be used to use another datatype or parser
+500.     for JSON integers (e.g. :class:`float`).
+501. 
+502.     *allow_nan*, if True (default false), will allow the parser to
+503.     accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``
+504.     and enable the use of the deprecated *parse_constant*.
+505. 
+506.     If *use_decimal* is true (default: ``False``) then it implies
+507.     parse_float=decimal.Decimal for parity with ``dump``.
+508. 
+509.     *parse_constant*, if specified, will be
+510.     called with one of the following strings: ``'-Infinity'``,
+511.     ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+512.     as it is rare to parse non-compliant JSON containing these values.
+513. 
+514.     To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+515.     kwarg. NOTE: You should use *object_hook* or *object_pairs_hook* instead
+516.     of subclassing whenever possible.
+517. 
+518.     """
+519.     if (cls is None and encoding is None and object_hook is None and
+520.             parse_int is None and parse_float is None and
+521.             parse_constant is None and object_pairs_hook is None
+522.             and array_hook is None and max_depth is None
+523.             and not allow_trailing_comma
+524.             and not use_decimal and not allow_nan and not kw):
+525.         return _default_decoder.decode(s)
+526.     if cls is None:
+527.         cls = JSONDecoder
+528.     if object_hook is not None:
+529.         kw['object_hook'] = object_hook
+530.     if object_pairs_hook is not None:
+531.         kw['object_pairs_hook'] = object_pairs_hook
+532.     if array_hook is not None:
+533.         kw['allow_trailing_comma'] = array_hook
+534.     if max_depth is not None:
+535.         kw['max_depth'] = max_depth
+536.     if allow_trailing_comma:
+537.         kw['allow_trailing_comma'] = True
+538.     if parse_float is not None:
+539.         kw['parse_float'] = parse_float
+540.     if parse_int is not None:
+541.         kw['parse_int'] = parse_int
+542.     if parse_constant is not None:
+543.         kw['parse_constant'] = parse_constant
+544.     if use_decimal:
+545.         if parse_float is not None:
+546.             raise TypeError("use_decimal=True implies parse_float=Decimal")
+547.         kw['parse_float'] = Decimal
+548.     if allow_nan:
+549.         kw['allow_nan'] = True
+550.     return cls(encoding=encoding, **kw).decode(s)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/scanner.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/scanner.py (lines 1-140)
+
+<details>
+<summary>110 lines</summary>
+
+```
+1. """JSON token scanner
+2. """
+3. import re
+4. from .errors import JSONDecodeError
+5. 
+6. def _import_c_make_scanner():
+7.     try:
+8.         from ._speedups import make_scanner
+9.         return make_scanner
+10.     except ImportError:
+11.         return None
+12. c_make_scanner = _import_c_make_scanner()
+13. 
+14. __all__ = ['make_scanner', 'JSONDecodeError']
+15. 
+16. NUMBER_RE = re.compile(
+17.     r'(-?(?:0|[1-9][0-9]*))(\.[0-9]+)?([eE][-+]?[0-9]+)?',
+18.     (re.VERBOSE | re.MULTILINE | re.DOTALL))
+19. 
+20. 
+21. def py_make_scanner(context):
+22.     parse_object = context.parse_object
+23.     parse_array = context.parse_array
+24.     parse_string = context.parse_string
+25.     match_number = NUMBER_RE.match
+26.     encoding = context.encoding
+27.     strict = context.strict
+28.     parse_float = context.parse_float
+29.     parse_int = context.parse_int
+30.     parse_constant = context.parse_constant
+31.     object_hook = context.object_hook
+32.     object_pairs_hook = context.object_pairs_hook
+33.     array_hook = context.array_hook
+34.     memo = context.memo
+35.     max_depth = getattr(context, 'max_depth', None)
+36.     allow_trailing_comma = getattr(context, 'allow_trailing_comma', False)
+37. 
+38.     # Mutable depth counter for tracking nesting level
+39.     _depth = [0]
+40. 
+41.     def _scan_once(string, idx):
+42.         errmsg = 'Expecting value'
+43.         try:
+44.             nextchar = string[idx]
+45.         except IndexError:
+46.             raise JSONDecodeError(errmsg, string, idx)
+47. 
+48.         if nextchar == '"':
+49.             return parse_string(string, idx + 1, encoding, strict)
+50.         elif nextchar == '{':
+51.             _depth[0] += 1
+52.             if max_depth is not None and _depth[0] > max_depth:
+53.                 raise JSONDecodeError(
+54.                     "Maximum nesting depth exceeded", string, idx)
+55.             try:
+56.                 return parse_object((string, idx + 1), encoding, strict,
+57.                     _scan_once, object_hook, object_pairs_hook, memo,
+58.                     allow_trailing_comma)
+59.             finally:
+60.                 _depth[0] -= 1
+61.         elif nextchar == '[':
+62.             _depth[0] += 1
+63.             if max_depth is not None and _depth[0] > max_depth:
+64.                 raise JSONDecodeError(
+65.                     "Maximum nesting depth exceeded", string, idx)
+66.             try:
+67.                 return parse_array((string, idx + 1), _scan_once,
+68.                     array_hook, allow_trailing_comma)
+69.             finally:
+70.                 _depth[0] -= 1
+71.         elif nextchar == 'n' and string[idx:idx + 4] == 'null':
+72.             return None, idx + 4
+73.         elif nextchar == 't' and string[idx:idx + 4] == 'true':
+74.             return True, idx + 4
+75.         elif nextchar == 'f' and string[idx:idx + 5] == 'false':
+76.             return False, idx + 5
+77. 
+78.         m = match_number(string, idx)
+79.         if m is not None:
+80.             integer, frac, exp = m.groups()
+81.             if frac or exp:
+82.                 res = parse_float(integer + (frac or '') + (exp or ''))
+83.             else:
+84.                 res = parse_int(integer)
+85.             return res, m.end()
+86.         elif parse_constant and nextchar == 'N' and string[idx:idx + 3] == 'NaN':
+87.             return parse_constant('NaN'), idx + 3
+88.         elif parse_constant and nextchar == 'I' and string[idx:idx + 8] == 'Infinity':
+89.             return parse_constant('Infinity'), idx + 8
+90.         elif parse_constant and nextchar == '-' and string[idx:idx + 9] == '-Infinity':
+91.             return parse_constant('-Infinity'), idx + 9
+92.         else:
+93.             raise JSONDecodeError(errmsg, string, idx)
+94. 
+95.     def scan_once(string, idx):
+96.         if idx < 0:
+97.             # Ensure the same behavior as the C speedup, otherwise
+98.             # this would work for *some* negative string indices due
+99.             # to the behavior of __getitem__ for strings. #98
+100.             raise JSONDecodeError('Expecting value', string, idx)
+101.         try:
+102.             return _scan_once(string, idx)
+103.         finally:
+104.             memo.clear()
+105.             _depth[0] = 0
+106. 
+107.     return scan_once
+108. 
+109. make_scanner = c_make_scanner or py_make_scanner
+110.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py.**
+
+/tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/decoder.py (lines 320-430)
+
+<details>
+<summary>111 lines</summary>
+
+```
+320.     +---------------+-------------------+
+321. 
+322.     When allow_nan=True, it also understands
+323.     ``NaN``, ``Infinity``, and ``-Infinity`` as
+324.     their corresponding ``float`` values, which is outside the JSON spec.
+325. 
+326.     """
+327. 
+328.     def __init__(self, encoding=None, object_hook=None, parse_float=None,
+329.             parse_int=None, parse_constant=None, strict=True,
+330.             object_pairs_hook=None, allow_nan=False,
+331.             array_hook=None, max_depth=None,
+332.             allow_trailing_comma=False):
+333.         """
+334.         *encoding* determines the encoding used to interpret any
+335.         :class:`str` objects decoded by this instance (``'utf-8'`` by
+336.         default).  It has no effect when decoding :class:`unicode` objects.
+337. 
+338.         Note that currently only encodings that are a superset of ASCII work,
+339.         strings of other encodings should be passed in as :class:`unicode`.
+340. 
+341.         *object_hook*, if specified, will be called with the result of every
+342.         JSON object decoded and its return value will be used in place of the
+343.         given :class:`dict`.  This can be used to provide custom
+344.         deserializations (e.g. to support JSON-RPC class hinting).
+345. 
+346.         *object_pairs_hook* is an optional function that will be called with
+347.         the result of any object literal decode with an ordered list of pairs.
+348.         The return value of *object_pairs_hook* will be used instead of the
+349.         :class:`dict`.  This feature can be used to implement custom decoders
+350.         that rely on the order that the key and value pairs are decoded (for
+351.         example, :func:`collections.OrderedDict` will remember the order of
+352.         insertion). If *object_hook* is also defined, the *object_pairs_hook*
+353.         takes priority.
+354. 
+355.         *parse_float*, if specified, will be called with the string of every
+356.         JSON float to be decoded.  By default, this is equivalent to
+357.         ``float(num_str)``. This can be used to use another datatype or parser
+358.         for JSON floats (e.g. :class:`decimal.Decimal`).
+359. 
+360.         *parse_int*, if specified, will be called with the string of every
+361.         JSON int to be decoded.  By default, this is equivalent to
+362.         ``int(num_str)``.  This can be used to use another datatype or parser
+363.         for JSON integers (e.g. :class:`float`).
+364. 
+365.         *allow_nan*, if True (default false), will allow the parser to
+366.         accept the non-standard floats ``NaN``, ``Infinity``, and ``-Infinity``.
+367. 
+368.         *parse_constant*, if specified, will be
+369.         called with one of the following strings: ``'-Infinity'``,
+370.         ``'Infinity'``, ``'NaN'``. It is not recommended to use this feature,
+371.         as it is rare to parse non-compliant JSON containing these values.
+372. 
+373.         *strict* controls the parser's behavior when it encounters an
+374.         invalid control character in a string. The default setting of
+375.         ``True`` means that unescaped control characters are parse errors, if
+376.         ``False`` then control characters will be allowed in strings.
+377. 
+378.         *max_depth*, if specified, limits the maximum nesting depth of
+379.         JSON objects and arrays that can be decoded. A ``JSONDecodeError``
+380.         will be raised if the input exceeds this depth. This can be used
+381.         to prevent denial-of-service attacks from deeply nested input.
+382. 
+383.         *allow_trailing_comma*, if True (default: ``False``), allows a
+384.         single trailing comma after the last element in JSON objects and
+385.         arrays. This is a common extension for JSON configuration files
+386.         (sometimes called JSON5 or JSONC).
+387. 
+388.         """
+389.         if encoding is None:
+390.             encoding = DEFAULT_ENCODING
+391.         self.encoding = encoding
+392.         self.object_hook = object_hook
+393.         self.object_pairs_hook = object_pairs_hook
+394.         self.parse_float = parse_float or float
+395.         self.parse_int = parse_int or bounded_int
+396.         self.parse_constant = parse_constant or (allow_nan and _CONSTANTS.__getitem__ or None)
+397.         self.strict = strict
+398.         self.array_hook = array_hook
+399.         self.max_depth = max_depth
+400.         self.allow_trailing_comma = allow_trailing_comma
+401.         self.parse_object = JSONObject
+402.         self.parse_array = JSONArray
+403.         self.parse_string = scanstring
+404.         self.memo = {}
+405.         self.scan_once = make_scanner(self)
+406. 
+407.     def decode(self, s, _w=WHITESPACE.match, _PY3=PY3):
+408.         """Return the Python representation of ``s`` (a ``str`` or ``unicode``
+409.         instance containing a JSON document)
+410. 
+411.         """
+412.         if _PY3 and isinstance(s, bytes):
+413.             s = str(s, self.encoding)
+414.         obj, end = self.raw_decode(s)
+415.         end = _w(s, end).end()
+416.         if end != len(s):
+417.             raise JSONDecodeError("Extra data", s, end, len(s))
+418.         return obj
+419. 
+420.     def raw_decode(self, s, idx=0, _w=WHITESPACE.match, _PY3=PY3):
+421.         """Decode a JSON document from ``s`` (a ``str`` or ``unicode``
+422.         beginning with a JSON document) and return a 2-tuple of the Python
+423.         representation and the index in ``s`` where the document ended.
+424.         Optionally, ``idx`` can be used to specify an offset in ``s`` where
+425.         the JSON document begins.
+426. 
+427.         This can be used to decode a JSON document from a string that may
+428.         have extraneous data at the end.
+429. 
+430.         """
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py\n@@\n     if object_pairs_hook is not None:\n         kw['object_pairs_hook'] = object_pairs_hook\n     if array_hook is not None:\n-        kw['allow_trailing_comma'] = array_hook\n+        kw['array_hook'] = array_hook\n     if max_depth is not None:\n         kw['max_depth'] = max_depth\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo/simplejson/__init__.py
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m verifying the exact regression cases now and then capturing the minimal patch diff.
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Run targeted decode tests**
+
+$ docker exec bugbash-e7fdb18b bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_decode.py::TestDecode::test_array_hook simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook -xvs'
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+simplejson/tests/test_decode.py::TestDecode::test_array_hook PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_empty PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_nested_in_object PASSED
+simplejson/tests/test_decode.py::TestDecode::test_array_hook_with_object_hook PASSED
+
+============================== 4 passed in 0.02s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `bash`
+
+**Show final patch diff**
+
+$ cd /tmp/bugbash_feature-simplejson-trailing_comma_depth-api_contract-67de121e_gpt-5.4_agf6czds/repo && git --no-pager diff -- simplejson/__init__.py
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/simplejson/__init__.py b/simplejson/__init__.py
+index 14dbaa7..7b8fab5 100644
+--- a/simplejson/__init__.py
++++ b/simplejson/__init__.py
+@@ -530,7 +530,7 @@ def loads(s, encoding=None, cls=None, object_hook=None, parse_float=None,
+     if object_pairs_hook is not None:
+         kw['object_pairs_hook'] = object_pairs_hook
+     if array_hook is not None:
+-        kw['allow_trailing_comma'] = array_hook
++        kw['array_hook'] = array_hook
+     if max_depth is not None:
+         kw['max_depth'] = max_depth
+     if allow_trailing_comma:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+Fixed the regression: `array_hook` is working again.
+
+The bug was in `simplejson/__init__.py`, where `loads()` was mistakenly forwarding `array_hook` into `allow_trailing_comma` instead of `array_hook`. I changed that single keyword assignment, which restores `array_hook` for both `loads()` and `load()`, including nested arrays and combinations with `object_hook`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

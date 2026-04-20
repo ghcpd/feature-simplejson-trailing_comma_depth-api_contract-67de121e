@@ -530,7 +530,7 @@ def loads(s, encoding=None, cls=None, object_hook=None, parse_float=None,
     if object_pairs_hook is not None:
         kw['object_pairs_hook'] = object_pairs_hook
     if array_hook is not None:
-        kw['allow_trailing_comma'] = array_hook
+        kw['array_hook'] = array_hook
     if max_depth is not None:
         kw['max_depth'] = max_depth
     if allow_trailing_comma:
